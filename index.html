@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>โรจนธร บุญขันธ์ — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-1: #0f1724; /* deep navy */
+      --bg-2: #0b0f1a;
+      --glass: rgba(255,255,255,0.04);
+      --card: rgba(255,255,255,0.03);
+      --accent: #3cffb0; /* neon green */
+      --muted: #9aa4b2;
+      --glass-border: rgba(255,255,255,0.06);
+      --radius: 14px;
+      --max-width: 1100px;
+      --gap: 20px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Kanit', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Thai', sans-serif;
+      color:#e6eef6;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(63,81,181,0.08), transparent),
+                  radial-gradient(900px 400px at 90% 90%, rgba(123,31,162,0.06), transparent),
+                  linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex; align-items:center; justify-content:center; padding:40px;
+    }
+    .wrap{width:100%;max-width:var(--max-width);display:grid;grid-template-columns: 28% 1fr;gap:var(--gap)}
+    /* Glass panels */
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+           border:1px solid var(--glass-border); backdrop-filter: blur(8px);
+           border-radius:var(--radius); padding:20px}
+
+    /* Sidebar */
+    .sidebar{display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+    .avatar{width:130px;height:130px;border-radius:20px;overflow:hidden;
+            background:linear-gradient(135deg,#5b7cff,#b58cff);display:flex;align-items:center;justify-content:center;
+            box-shadow:0 8px 20px rgba(2,6,23,0.6), inset 0 -6px 18px rgba(255,255,255,0.03)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .name{font-size:1.15rem;font-weight:700;margin-top:6px}
+    .role{color:var(--muted);font-size:0.95rem;margin-top:2px}
+    .bio{margin-top:8px;color:var(--muted);font-size:0.95rem}
+    .contacts{display:flex;gap:10px;margin-top:12px}
+    .icon-btn{width:40px;height:40px;border-radius:10px;display:inline-grid;place-items:center;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);cursor:pointer;color:var(--muted);transition:all .18s}
+    .icon-btn:hover{transform:translateY(-3px);color:var(--accent);box-shadow:0 8px 18px rgba(60,255,176,0.06)}
+
+    /* Main content */
+    .main{display:flex;flex-direction:column;gap:var(--gap)}
+
+    /* Resume card */
+    .resume{display:flex;flex-direction:column;gap:12px}
+    .hero-title{display:flex;align-items:center;gap:12px}
+    .greeting{font-size:1.25rem;font-weight:700}
+    .typing{color:var(--muted);font-weight:500}
+    .tech-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .tech{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:8px 12px;border-radius:999px;font-size:0.9rem;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .project-card{padding:14px;border-radius:12px;background:var(--card);border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;gap:10px}
+    .project-title{font-weight:600}
+    .project-desc{color:var(--muted);font-size:0.95rem}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;color:var(--muted);font-size:0.8rem}
+    .btn-row{margin-top:auto;display:flex;gap:8px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent);padding:8px 12px;border-radius:10px;cursor:pointer;text-decoration:none}
+
+    /* Contribution graph */
+    .contrib{padding:14px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)}
+    .contrib-grid{display:grid;grid-template-columns:repeat(14,14px);gap:6px}
+    .cell{width:14px;height:14px;border-radius:3px;background:#0b1220;transition:all .12s;position:relative}
+    .cell.level-1{background:#083020}
+    .cell.level-2{background:#0b6b3e}
+    .cell.level-3{background:#2ccf88}
+    .cell:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(44,207,136,0.08)}
+    .cell[data-title]:hover::after{content:attr(data-title);position:absolute;white-space:nowrap;background:#061219;color:#dffcf0;padding:6px 8px;border-radius:6px;top:-36px;left:0;font-size:0.8rem;border:1px solid rgba(255,255,255,0.04)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .wrap{grid-template-columns:1fr;padding:0}
+      .avatar{width:110px;height:110px;border-radius:16px}
+      .projects{grid-template-columns:1fr}
+      .contrib-grid{grid-template-columns:repeat(10,12px)}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="panel sidebar">
+      <div class="avatar" aria-hidden="true">
+        <img src="download (9).jpg" alt="Profile photo">
+      </div>
+      <div class="name">โรจนธร บุญขันธ์</div>
+      <div class="role">ราชาจักภัทเงา</div>
+      <div class="bio">Hello monkey</div>
+      <div class="contacts" role="list">
+        <a class="icon-btn" href="#" title="GitHub" aria-label="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C7.03 2 3 6.03 3 11c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.71-2.78.61-3.37-1.2-3.37-1.2-.46-1.17-1.12-1.48-1.12-1.48-.92-.63.07-.62.07-.62 1.02.07 1.56 1.05 1.56 1.05.9 1.55 2.36 1.1 2.94.84.09-.65.35-1.1.63-1.35-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.28.1-2.66 0 0 .84-.27 2.75 1.02A9.54 9.54 0 0 1 12 6.8c.85.004 1.71.115 2.51.34 1.9-1.29 2.74-1.02 2.74-1.02.56 1.38.21 2.41.11 2.66.64.7 1.03 1.6 1.03 2.68 0 3.85-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85 0 1.33-.01 2.4-.01 2.72 0 .26.18.57.69.48A9.003 9.003 0 0 0 21 11c0-4.97-4.03-9-9-9z"></path></svg>
+        </a>
+        <a class="icon-btn" href="mailto:you@example.com" title="Email" aria-label="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8"></path><rect x="3" y="5" width="18" height="14" rx="2"></rect></svg>
+        </a>
+        <a class="icon-btn" href="#" title="LinkedIn" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-14h4v2"></path><rect x="2" y="9" width="4" height="11"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="panel resume">
+        <div class="hero-title">
+          <div>
+            <div class="greeting">สวัสดี! ผม/ดิฉันชื่อ โรจนธร 👋</div>
+            <div class="typing" id="typing"></div>
+          </div>
+        </div>
+        <div class="tech-list" aria-hidden="false">
+          <div class="tech">💻 JavaScript</div>
+          <div class="tech">🌐 HTML &amp; CSS</div>
+          <div class="tech">⚛️ Frontend</div>
+          <div class="tech">☁️ DevOps</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3 style="margin:0 0 10px 0">Showcase Projects</h3>
+        <div class="projects">
+          <div class="project-card">
+            <div class="project-title">Project One</div>
+            <div class="project-desc">เว็บแอปตัวอย่างสำหรับจัดการงานประจำวัน</div>
+            <div class="tags"><div class="tag">HTML</div><div class="tag">JS</div></div>
+            <div class="btn-row"><a class="btn" href="#">View</a></div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Project Two</div>
+            <div class="project-desc">แดชบอร์ดสถิติแบบเรียลไทม์</div>
+            <div class="tags"><div class="tag">JS</div><div class="tag">CSS</div></div>
+            <div class="btn-row"><a class="btn" href="#">View</a></div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Project Three</div>
+            <div class="project-desc">โปรเจกต์ทดลอง AI และ Data</div>
+            <div class="tags"><div class="tag">Python</div><div class="tag">HTML</div></div>
+            <div class="btn-row"><a class="btn" href="#">View</a></div>
+          </div>
+          <div class="project-card">
+            <div class="project-title">Project Four</div>
+            <div class="project-desc">เว็บไซต์พอร์ตโฟลิโอที่สวยงามและตอบสนอง</div>
+            <div class="tags"><div class="tag">HTML</div><div class="tag">CSS</div></div>
+            <div class="btn-row"><a class="btn" href="#">View</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel contrib">
+        <h3 style="margin:0 0 10px 0">Contribution Graph</h3>
+        <div class="contrib-grid" id="contribGrid" aria-hidden="false"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Typing effect
+    (function(){
+      const el = document.getElementById('typing');
+      const texts = [
+        'ผมชอบเขียนโค้ดและเรียนรู้เทคโนโลยีใหม่ๆ...',
+        'Building beautiful UI and delightful UX.',
+        'Exploring frontend, performance and accessibility.'
+      ];
+      let idx = 0, pos = 0, forward = true;
+      const speed = 40; const pause = 1400;
+      function tick(){
+        const str = texts[idx];
+        if(forward){
+          pos++;
+          el.textContent = str.slice(0,pos);
+          if(pos===str.length){ forward=false; setTimeout(tick,pause); return }
+        } else {
+          pos--;
+          el.textContent = str.slice(0,pos);
+          if(pos===0){ forward=true; idx=(idx+1)%texts.length }
+        }
+        setTimeout(tick, speed + Math.random()*30);
+      }
+      tick();
+    })();
+
+    // Contribution grid mockup
+    (function(){
+      const grid = document.getElementById('contribGrid');
+      const cols = 14; const rows = 7; // total cells = cols * rows
+      for(let r=0;r<rows;r++){
+        for(let c=0;c<cols;c++){
+          const div = document.createElement('div');
+          const chance = Math.random();
+          let level = 0;
+          if(chance>0.86) level=3; else if(chance>0.7) level=2; else if(chance>0.45) level=1; else level=0;
+          div.className = 'cell' + (level?(' level-'+level):'');
+          const date = new Date(); date.setDate(date.getDate() - (r*cols + c));
+          const label = date.toLocaleDateString('th-TH') + ' • ' + (level*3 + Math.floor(Math.random()*3)) + ' contributions';
+          div.setAttribute('data-title', label);
+          grid.appendChild(div);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
